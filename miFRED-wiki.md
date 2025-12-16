@@ -7,9 +7,9 @@
    
 3. Download MICROPHERRET folder from github and move it inside miFRED/Data/:
    
-     ```git clone https://github.com/BizzoTL/MICROPHERRET/```
+     ```git clone https://github.com/MetabioinfomicsLab/MICROPHERRET/```
 
-4. Download MICROPHERRET ML models from the designated MEGA folder linked in [BizzoTL/MICROPHERRET/](https://github.com/BizzoTL/MICROPHERRET/)
+4. Download MICROPHERRET ML models from the designated MEGA folder linked in [MetabioinfomicsLab/MICROPHERRET/](https://github.com/MetabioinfomicsLab/MICROPHERRET/)
    
    Ensure that the saved_models folder is placed inside the MICROPHERRET directory within miFRED/Data/ so that each model follows this path structure: ```miFRED/Data/MICROPHERRET/saved_models/```
   
