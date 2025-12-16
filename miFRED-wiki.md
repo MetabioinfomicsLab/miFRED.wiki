@@ -1,7 +1,5 @@
 ## **Installation**
-1. Download the miFRED folder from this repository:
-   
-     ```git clone https://github.com/sfraulini/miFRED/```
+1. Download the miFRED folder from this repository
    
 2. Unzip training set files inside the Data folder
    
