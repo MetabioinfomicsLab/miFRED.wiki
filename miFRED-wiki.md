@@ -23,6 +23,9 @@ miFRED requires a Linux system and at least 6 CPUs due to the computational dema
 ## **Manual**
 ### **Inputs**
 #### Genomic-related inputs
+
+**WARNING**: models used for phenotypes prediction have been validated on genomes with at least 70% completeness. Usage of miFRED on genomes with lower quality is *not encouraged*. Even if genome completeness is sufficient, we warn the user that missing regions could still affect ML performance, leading to not-predicted phenotypes and biased estimates. For this reason, we highly suggest to **check the genome quality before launching miFRED** and the obtained metrics **should be interpreted taking into account the genome quality**.
+
 - ```-g GENOMES_FOLDER, --genomes_folder GENOMES_FOLDER```
 > Directory where genomes fasta files are stored
 -  ```-x GENOMES_EXTENSION, --genomes_extension GENOMES_EXTENSION```
@@ -55,8 +58,11 @@ miFRED requires a Linux system and at least 6 CPUs due to the computational dema
 > Folder containing the dataset.csv and dataset_acetoclastic_methanogenesis.csv files to be used in the training. (default: ./training_sets/ )
 - ```-m MICROPHERRET_PREDICTIONS, --micropherret_predictions MICROPHERRET_PREDICTIONS```
 > .csv file containing MICROPHERRET predictions for all the genomes, the first column with genomes names must be unnamed. Incompatible with ``` -k, --KO```
+- ```-mp MINIMUM_PHENOTYPES, --minimum_phenotypes MINIMUM_PHENOTYPES```
+>  Minimum number of phenotypes that each genome needs to have to be consider for community-FRED
 - ``` -k, --KO```
 > Calculation must be performed using KO and not MICROPHERRET phenotypes. Incompatible with ```-m MICROPHERRET_PREDICTIONS, --micropherret_predictions MICROPHERRET_PREDICTIONS```
+
 If both ``` -k, --KO``` and  ```-m MICROPHERRET_PREDICTIONS, --micropherret_predictions MICROPHERRET_PREDICTIONS``` are not specified, MICROPHERRET is launched to predict ```-f FUNCTIONS_LIST, --functions_list FUNCTIONS_LIST``` for FRED calculation.
 
 If ``` -k, --KO``` or  ```-m MICROPHERRET_PREDICTIONS, --micropherret_predictions MICROPHERRET_PREDICTIONS``` are specified, ```-f FUNCTIONS_LIST, --functions_list FUNCTIONS_LIST``` and ```-s TRAINING_SETS, --training_sets TRAINING_SETS``` are ignored.
@@ -120,5 +126,8 @@ Intermediate results are also provided:
 > relative abundances computed by miFRED, normalised by the number of mapped reads
 
 FREDc and FREDs distribution plot are provided too to aid the analysis. 
+To have an estimate of how much community is considered for the analysis (interpretation purposes):
+- Mapping rates of each sample (i.e. number of reads mapped found parsing BAM files) plotted for visualisation.
+- .csv file with number of genomes after each applied filtering steps (i.e., ```-t RELATIVE_ABUNDANCE_THRESHOLD, -c COVERED_GENOME_FRACTION, -mp MINIMUM_PHENOTYPES ```) 
 
 Examples of miFRED input and output files are available here: [Examples](https://mega.nz/folder/2JYhwCYJ#R94ItGZ8_L25P65fMBcalQ)
