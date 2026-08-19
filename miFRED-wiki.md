@@ -59,13 +59,17 @@ miFRED requires a Linux system and at least 6 CPUs due to the computational dema
 - ```-m MICROPHERRET_PREDICTIONS, --micropherret_predictions MICROPHERRET_PREDICTIONS```
 > .csv file containing MICROPHERRET predictions for all the genomes, the first column with genomes names must be unnamed. Incompatible with ``` -k, --KO```
 - ```-mp MINIMUM_PHENOTYPES, --minimum_phenotypes MINIMUM_PHENOTYPES```
->  Minimum number of phenotypes that each genome needs to have to be consider for community-FRED
+>  Minimum number of phenotypes that each genome needs to have to be considered for community-FRED. The default setting (default: 1) excludes genomes without phenotypes from calculations.
 - ``` -k, --KO```
 > Calculation must be performed using KO and not MICROPHERRET phenotypes. Incompatible with ```-m MICROPHERRET_PREDICTIONS, --micropherret_predictions MICROPHERRET_PREDICTIONS```
 
 If both ``` -k, --KO``` and  ```-m MICROPHERRET_PREDICTIONS, --micropherret_predictions MICROPHERRET_PREDICTIONS``` are not specified, MICROPHERRET is launched to predict ```-f FUNCTIONS_LIST, --functions_list FUNCTIONS_LIST``` for FRED calculation.
 
 If ``` -k, --KO``` or  ```-m MICROPHERRET_PREDICTIONS, --micropherret_predictions MICROPHERRET_PREDICTIONS``` are specified, ```-f FUNCTIONS_LIST, --functions_list FUNCTIONS_LIST``` and ```-s TRAINING_SETS, --training_sets TRAINING_SETS``` are ignored.
+
+N.B. ```--functions_list FUNCTIONS_LIST``` can also include the 3 additional functions modeled in MICROPHERRET with low-performance models, i.e. ```oil_bioremediation```, ```dark_sulfite_oxidation``` and ```anoxygenic_photoautotrophy_Fe_oxidizing```, if explicitly specified (with ```_``` separating the words, one function per line) in ```.txt``` file provided as input. If users wish to include all 89 MICROPHERRET models, these three functions should be added to the already available ``functions.txt``` file. 
+**Warning**: These three models are not included in the default miFRED phenotype set because they showed substantially *lower performance* than the other models in the independent evaluation test reported in the original MICROPHERRET study (MCC < 0.4). Their use should therefore be **considered on a case-by-case basis**, depending on the relevance of the corresponding phenotypes to the analysis. **Users should be aware** of their lower predictive performance and the associated **uncertainty when interpreting results based on these phenotypes**. For further information on their performance and limitations, users are advised to consult the original MICROPHERRET study and repository.
+
 
 #### Relative abundance-related inputs  
 Parameters set to control calculation, aiming at excluding spurious associations.
